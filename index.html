@@ -11,7 +11,7 @@
 :root{--bg:#0f1117;--panel:#161b27;--card:#1e2535;--border:#2a3447;--text:#e2e8f0;--muted:#8892a4;--accent:#6366f1;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
-#sidebar{width:285px;min-width:285px;background:var(--panel);border-right:1px solid var(--border);overflow-y:auto}
+#sidebar{width:240px;min-width:240px;background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0}
 #sidebar-top{padding:14px;border-bottom:1px solid var(--border)}
 .course-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
 .xp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:10px}
@@ -41,13 +41,13 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .lnum{font-size:9px;font-weight:700;color:var(--muted);min-width:17px;height:17px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;margin-top:2px;flex-shrink:0}
 .ltitle{font-size:11px;color:var(--muted);line-height:1.4}
 .lesson-item.active .ltitle{color:var(--text)}
-#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-#lheader{padding:12px 24px;border-bottom:1px solid var(--border);display:none;align-items:center;gap:10px;flex-shrink:0}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#lheader{padding:12px 20px;border-bottom:1px solid var(--border);display:none;align-items:center;gap:10px;flex-shrink:0;background:var(--panel)}
 #lmod-tag{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 #ltitle{font-size:16px;font-weight:700;flex:1}
 .mpill{font-size:10px;color:var(--muted);background:var(--card);padding:2px 9px;border-radius:10px;border:1px solid var(--border);white-space:nowrap}
-#carea{flex:1;overflow-y:auto;display:none}
-#lbody{padding:22px 30px;max-width:800px;line-height:1.75}
+#carea{flex:1;overflow-y:auto;display:none;min-width:0}
+#lbody{padding:22px 28px 10px;line-height:1.75}
 #lbody h3{font-size:14px;font-weight:700;margin:18px 0 9px;color:var(--text)}
 #lbody p{margin-bottom:12px;font-size:13.5px;color:#c8d0dc}
 #lbody code{font-family:monospace;font-size:12px;background:#0d1117;color:#79c0ff;padding:1px 5px;border-radius:3px}
@@ -58,7 +58,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .tip{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:5px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.6}
 .moment{background:rgba(99,102,241,.07);border-left:3px solid var(--accent);padding:12px 14px;margin:12px 0;font-size:13px;font-style:italic;color:#a5b4fc}
 .quote{font-size:14px;font-style:italic;color:var(--muted);border-left:3px solid var(--amber);padding:8px 14px;margin:14px 0}
-#qzone{padding:0 30px 40px;max-width:800px}
+#qzone{padding:0 28px 40px}
 .qcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:16px}
 .qhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .qtitle{font-size:12px;font-weight:700;color:var(--accent)}
@@ -104,9 +104,9 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 
 .badge{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;filter:grayscale(1);transition:all .5s ease;cursor:default;position:relative}
 .badge.earned{opacity:1;filter:grayscale(0);animation:badge-pop .4s cubic-bezier(.175,.885,.32,1.275)}
-.badge-hex{width:34px;height:34px;position:relative;display:flex;align-items:center;justify-content:center}
-.badge-hex svg{position:absolute;top:0;left:0;width:100%;height:100%}
-.badge-icon{position:relative;z-index:1;font-size:13px;line-height:1}
+
+
+
 
 .badge-locked-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:9px;opacity:0;pointer-events:none}
 @keyframes badge-pop{0%{transform:scale(0.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -127,7 +127,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .bmodal-stars{font-size:20px;letter-spacing:4px;margin-bottom:10px}
 
 /* ── Right badge panel ── */
-#badge-panel{width:90px;min-width:90px;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:14px 0 20px;gap:0;overflow-y:auto}
+#right-panel{width:110px;min-width:110px;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:14px 0 20px;overflow-y:auto;flex-shrink:0}
 .bp-title{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;text-align:center;margin-bottom:14px;padding:0 6px;line-height:1.4}
 .bp-badge{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:18px;position:relative;opacity:0.4;filter:grayscale(1);transition:all .5s ease;cursor:default}
 .bp-badge.earned{opacity:1;filter:grayscale(0);animation:badge-pop .4s cubic-bezier(.175,.885,.32,1.275)}
@@ -141,6 +141,24 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .bp-divider{width:40px;height:1px;background:var(--border);margin:0 auto 18px}
 /* Notification flash on badge panel title */
 .bp-title.flash{color:var(--green);transition:color .3s}
+
+/* ── Right panel: quiz section + badge section ── */
+
+
+
+
+#badge-section-title{font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;text-align:center;margin-bottom:14px;padding:0 8px;line-height:1.4}
+#badge-col{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 8px}
+.bp-badge{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0.4;filter:grayscale(1);transition:all .5s ease;cursor:default;position:relative;width:82px}
+.bp-badge.earned{opacity:1;filter:grayscale(0);animation:badge-pop .4s cubic-bezier(.175,.885,.32,1.275)}
+.bp-hex{width:52px;height:52px;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bp-hex svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.bp-icon{position:relative;z-index:1;font-size:20px;line-height:1}
+.bp-lock{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;opacity:0.6;z-index:2;pointer-events:none;transition:opacity .4s}
+.bp-badge.earned .bp-lock{opacity:0}
+.bp-lbl{font-size:8px;font-weight:700;text-align:center;line-height:1.2;padding:0 2px;max-width:80px}
+.bp-xp{font-size:6.5px;color:var(--muted);text-align:center}
+#bp-title.flash{color:var(--green)}
 </style>
 </head>
 <body>
@@ -235,9 +253,10 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 <div class="lesson-item" id="li49" onclick="loadLesson(4,8,49)"><span class="lesson-num">50</span><span class="lesson-title">Building your AI assistant — part 2</span></div>
 <div class="lesson-item" id="li50" onclick="loadLesson(4,9,50)"><span class="lesson-num">51</span><span class="lesson-title">Capstone submission and certification prep</span></div>
 </div>
-
+</div>
 </div>
 
+</div>
 <div id="main">
   <div id="lheader">
     <div id="lmod-tag"></div>
@@ -272,9 +291,11 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 </div>
 
 <!-- Right badge column -->
-<div id="badge-panel">
-  <div class="bp-title" id="bp-title">Badges</div>
-  <!-- badges injected by JS -->
+<div id="right-panel">
+  <div id="badge-section-title">Badges</div>
+  <div id="badge-col">
+    <!-- badges injected by JS -->
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -380,7 +401,7 @@ document.getElementById('startbtn').addEventListener('click', function() {
     firstBadge.classList.add('earned');
     _earnedBadges.push(0);
     if (firstLock) firstLock.style.opacity = '0';
-    var bpTitle = document.getElementById('bp-title');
+    var bpTitle = document.getElementById('badge-section-title');
     if (bpTitle) {
       bpTitle.textContent = '\ud83c\udf96 AI Scout!';
       bpTitle.classList.add('flash');
@@ -430,8 +451,10 @@ function loadLesson(mi, li, gidx) {
 
   document.getElementById('tbox').innerHTML = '';
   document.getElementById('qzone').innerHTML = '';
+
   document.getElementById('bars').classList.remove('off');
   document.getElementById('carea').scrollTop = 0;
+
 
   curGidx = gidx;
   curQuiz = null;
@@ -788,7 +811,7 @@ var BADGES = [
 
 // Build badge elements on load
 (function buildBadges() {
-  var panel = document.getElementById('badge-panel');
+  var panel = document.getElementById('badge-col');
   if (!panel) return;
   BADGES.forEach(function(b, i) {
     // Divider between badges (not before first)
@@ -835,7 +858,7 @@ function updateBadges() {
       el.title = b.label + ' — earned! ✓';
       if (lockEl) lockEl.style.opacity = '0';
       // Flash the panel title
-      var title = document.getElementById('bp-title');
+      var title = document.getElementById('badge-section-title');
       if (title) {
         title.textContent = '🎖 Unlocked!';
         title.classList.add('flash');
